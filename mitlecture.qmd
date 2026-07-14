@@ -1,0 +1,919 @@
+---
+title: "Utholdenhetskapasitet"
+subtitle: ""
+format: clean-revealjs
+#logo: image/CISK.png
+title-slide-attributes: 
+  data-background-image: ""
+author:
+  - name: Sjur Fortun Øfsteng
+    orcid: 0000-0000-0000-0000
+    email: CISK | PhD
+    affiliations: sofsteng@mil.no
+date: "last-modified"
+#standalone: true
+self-contained: true
+bibliography: bib.bib
+reference-location: margin
+execute: 
+  echo: false
+  warning: false
+  message: false
+editor_options: 
+
+  chunk_output_type: console
+---
+
+```{r}
+library(tidyverse)
+```
+
+## Læringsmål {.smaller background-color="#614090"}
+
+
+Kunnskapsmål
+
+Etter å ha fullført emnet har kadetten
+
+- Kunnskap om grunnleggende treningslære, herunder treningsprinsippene og treningsplanlegging
+- **Kunnskap om grunnleggende utholdenhets-og styrketrening**
+- Kunnskap om risikofaktorer for belastningsskader
+
+
+
+## Hva er utholdenhet? {background-color="#614090"}
+
+- Definisjon 1: ”Organismens evne til å arbeide med relativt høy intensitet over lengre tid”
+
+
+- Definisjon 2: ”Evne til å unngå fall i den maksimale prestasjonsevnen"  
+<br>
+
+::: {.fragment}
+
+Definisjon 2: Denne er å foretrekke. Konkret og skiller «utholdenhet» fra faktisk prestasjon.
+
+:::
+
+
+::: {.notes}
+
+Viktig å lære seg definisjonene!!! Første pri: Lær dere definisjonene! Da har dere noen knagger å henge det på.
+Er det alltid den personen som løper 3000 meter raskest som har best utholdenhet?
+
+
+Den siste def. skiller utholdenheten fra den faktiske prestasjonen (sier ingenting om prestasjon!). Viktig for å studere utholdenhet! Hvis en person har en mye høyere maksimal prestasjonsevne, vil også denne personen prestere bedre, men ikke sikkert utholdenheten er bedre Jfr. Ballidretter der prestasjonen faller utover i kampen. F.eks. feilpasninger mot slutten av en fotballkamp. Alpint: feil mot slutten.
+
+Def nr. 2 best i forhold til øvelser der taktiske/tekniske løsninger innvirker på resultatet. 
+CC-økten
+
+
+
+:::
+
+
+## Bestemmende faktorer for din utholdenhetsprestasjon - fysiologiske {.smaller background-color="#614090"}
+
+```{r}
+#| label: fig-endpres
+#| include: TRUE
+#| echo: FALSE
+#| eval: TRUE
+#| warning: FALSE
+#| message: FALSE
+#| fig.width: 12
+#| fig.height: 8 
+#| fig.cap: "Bestemmende faktorer for utholdenhetsprestasjon"
+
+library(tidyverse)
+library(ggdag)
+
+
+dag_coords <-
+  tibble(name = c("Utholdenhetprestasjon", "VO2max", "Arbeidsokonomi", "Utnyttingsgrad"),
+         x    = c(2.5, 1, 2.5, 4),
+         y    = c(0, -1.0, -1.0, -1.0))
+
+
+
+dag <-
+  dagify(Utholdenhetprestasjon ~ VO2max,
+         Utholdenhetprestasjon ~ Arbeidsokonomi,
+         Utholdenhetprestasjon ~ Utnyttingsgrad,
+         coords = dag_coords)
+
+p1 <- dag |> 
+  ggdag()
+
+
+# Customizable plot 
+
+p2 <- dag |>
+  tidy_dagitty() |> 
+  ggplot(aes(x = x, y = y, xend = xend, yend = yend)) +
+  geom_dag_text(color = "black",size=5.0) +
+  geom_dag_edges() + 
+  theme_dag()
+
+
+p2
+
+```
+
+
+
+
+
+## $\text{VO}_2\text{max}$ - maksimale oksygen opptaket {.smaller background-color="#614090"}
+
+$\text{VO}_2\text{max}$ er den største mengden oksygen kroppen kan ta opp og nyttiggjøre seg under fysisk arbeid [@bassett_2000].
+
+
+:::: {.columns}
+
+::: {.column width ="50%"}
+
+Gullstandarden for å teste ditt maksimale oksygen opptak: $\text{VO}_2\text{max} - \text{test}$ 
+
+https://vimeo.com/manage/videos/1208325151
+
+:::
+
+::: {.column width ="50%"}
+
+Anaerob kapasitet - Wingate 30 sec test:
+
+
+{{< video https://vimeo.com/1208321119?fl=tl&fe=ec >}} 
+
+:::
+
+::::
+
+::: {.notes}
+
+
+:::
+
+
+## Forbedring i $\text{VO}_2\text{max}$ {.smaller background-color="#614090"}
+
+### Hva skyldes trening indusert forbedring av $\text{VO}_2\text{max}$
+
+
+<span style="font-size: 75%;">$\text{VO2}_\text{max}$ = $\text{HR}_\text{max} * \text{maksimale}\ \text{slag}\ \text{volum} (SV_{max})\ *\ \text{maksimale}\ \text{arteriovenøse}\ O_2\ \text{differanse}\ (\Delta a - v0_2\text{max})$</span>
+<br>
+<span style="font-size: 55%;">
+$[Minuttvolum = \text{HR}_\text{max} *\text{maksimale}\ \text{slag}\ \text{volum} (SV_{max})]$</span>
+
+
+:::: {.columns}
+
+::: {.column width ="50%"}
+
+
+::: {.fragment}
+
+- En økning i trening indusert $\text{VO}_2\text{max}$ kan primært relateres til en økning i $SV_{max}$ (≥50%)
+
+- Den resterende forbedring i $\text{VO}_2\text{max}$ kan relaters til forbedret $\Delta a - \text{vO}_2\text{max}$
+
+- Dvs. en økning i trening indusert $\text{VO}_2\text{max}$ skyldes primært ikke en forbedring i $\text{HR}_\text{max}$
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+[@farrell_acsms_2012]
+
+:::
+
+:::
+
+
+::: {.column width = "50%" .fragment}
+
+![](images/vo2max-forbedring.png){.absolute top=200 height="550"}
+
+
+:::
+
+
+
+::::
+
+::: {.notes}
+
+
+1. Sammenligner man en person som er sengeliggende og en som er forholdsvis inaktiv, skyldes den høyere VO2maksen er større minuttvolum. Videre med trenining øker minuttvolumet sanmt til en mindre grad arterio-venøse O2 differancen.
+
+
+2. Slagvolum = blod pumpet ut av ve.hjertekammer under hvert slag
+
+
+Myocardial growth, trening har vist å gi en liten til moderat økning i muskelmassen til hjertet [0-25%].
+Bedre fylling pga: større blodvolum, mer blod tilbake til hjertet, elastisitet i hjertemuskelen, noe sterkere/hypertrofi, 
+
+
+Estimert at 70-85% av begrensningene i Vo2max er relatert til det maksimale minutt volumet (cardiac output)
+
+
+- Les figurteksten
+
+:::
+
+
+
+## Hva betyr dette for din utholdenhetsprestasjon som soldat? {.smaller background-color="#614090"}
+
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/determinants-perf.png)
+
+[@paavolainen_1999]
+
+:::
+
+
+
+::: {.column widht="50%" .fragment}
+
+![](images/utnytting_1.png)
+
+:::
+
+
+
+::::
+
+
+
+::: {.notes}
+
+1. Hvordan forbedres dette over uker og månder med trening?
+
+2. Påvirkning på utholdenhetsprestasjonen
+
+
+:::
+
+## Utnyttelsesgrad av $\text{VO}_2\text{max}$ {.smaller background-color=#cabcda}
+
+### Arbeids hastighet og effekt (prestasjon) 
+
+::: {.absolute bottom=-45 fig-align="center"}
+
+```{r}
+#| label: fig-endpre
+#| include: TRUE
+#| echo: FALSE
+#| eval: TRUE
+#| warning: FALSE
+#| message: FALSE
+#| fig.width: 10
+#| fig.height: 3
+#| fig.cap: "Bestemmende faktorer for utholdenhetsprestasjon"
+
+library(tidyverse)
+library(ggdag)
+
+
+dag_coords <-
+  tibble(name = c("Utholdenhetprestasjon", "VO2max", "Arbeidsokonomi", "Utnyttingsgrad"),
+         x    = c(2.5, 1, 2.5, 4),
+         y    = c(0, -1.0, -1.0, -1.0))
+
+
+
+dag <-
+  dagify(Utholdenhetprestasjon ~ VO2max,
+         Utholdenhetprestasjon ~ Arbeidsokonomi,
+         Utholdenhetprestasjon ~ Utnyttingsgrad,
+         coords = dag_coords)
+
+p1 <- dag |> 
+  ggdag()
+
+
+# Customizable plot 
+
+p2 <- dag |>
+  tidy_dagitty() |> 
+  ggplot(aes(x = x, y = y, xend = xend, yend = yend)) +
+  geom_dag_text(color = "black",size=5.0) +
+  geom_dag_edges() + 
+  theme_dag()
+
+
+p2
+
+```
+
+:::
+
+- Hvor stor andel av $\text{VO}_2\text{max}$ man klarer å ligge på i et arbeid
+
+- $\text{VO}_2\text{max}$ og (+) utnyttelsesgraden av $\text{VO}_2\text{max}$ = hvor mye energi man klarer å omsette under aerob arbeid
+
+- Varighet på arbeidet
+    - Jo, lengre varighet, jo lavere utnyttelsesgrad
+    
+- Muskeltretthet: "Manglende evne til å opprettholde ønsket effekt" [@dahl_mest_2008]
+
+
+## Utnyttelsesgrad av $\text{VO}_2\text{max}$ {.smaller background-color=#cabcda}
+
+:::: {.columns}
+
+::: {.column width = "50%"}
+
+
+![](images/utnyttelsegr.png)
+
+:::
+
+
+::: {.column width = "50%"}
+
+
+![](images/utnytting_2.png)
+
+
+
+:::
+
+::::
+
+::: {.notes}
+
+- Studier viser klart og tydelig at got trente personer har bedre utnyttelsesgrad enn dårlig trente personer.
+- Noe figuren viser hos to forskjellige personer med ulik treningsstatus
+- Viser en bedre utnytting ved maksimalt arbeid over en lengre arbeidsperiode.
+
+:::
+
+
+## Utnyttelsesgrad av $\text{VO}_2\text{max}$ {.smaller background-color=#cabcda}
+
+### Hva skyldes muskeltretthet?
+
+```{r}
+library(DiagrammeR)
+
+grViz("
+digraph decision_tree {
+
+  graph [layout = dot, rankdir = LR]
+
+  node [fontname = Helvetica]
+
+  start [label='Unknown',
+         shape=oval,
+         style=filled,
+         fillcolor=white]
+
+  check [label='Utnyttelsesgrad',
+         shape=diamond,
+         style=filled,
+         fillcolor=gold]
+
+  fix [label='Substrattilgjengelighet',
+       shape=box,
+       style=filled,
+       fillcolor=tomato]
+
+  analysis [label='Nevromuskulære faktorer: tretthet i signalveien som fører til muskelkontraksjon',
+            shape=box,
+            style=filled,
+            fillcolor=lightblue]
+            
+    fiber [label='Fibertypesammensetning',
+            shape=box,
+            style=filled,
+            fillcolor=lightblue]  
+            
+    laktat [label='Laktattransport',
+            shape=box,
+            style=filled,
+            fillcolor=lightblue]  
+
+  end [label='Marsj prestasjon?',
+       shape=oval,
+       style=filled,
+       fillcolor=gold]
+
+  start -> check
+   analysis -> check [label='Yes']
+   fix ->check [label='Yes']
+   fiber ->check [label='Type I or II?']
+   laktat ->check [label='Yes']
+    check -> end}")
+
+``` 
+
+::: {.notes}
+
+1. Nevrale: mange ledd fra hjernern, SNS, aktivering av motornevron, redusert aksjonspotensiale, overføring fra nevron til muskelcelle, redusert tverrbro og kraftutvikling
+
+2. Ved utholdenhetstrening eller marsj over tid, handler det om å ha tilgjegelig substart slik at mitokondriene har tilgang på energikilder som benyttes i aerob energiomsetning. De to store energikildene vi har er karbohydratet (glukose, glykogen) og fett (lipider). 500 g lagres i kroppen i muskler og leveren, større lagre jo lengre kan det arbeides over tid. Fordelaktig å kunne forbrenne fett i lengrevarende aktivitet da, karbohydrat kan spares.
+
+3. Fiber og laktat: type 1 mer arbeidsøkonimiske og bruker mindre energisubstrat på en gitt belastning --> holder lengre på glykogenlagrene. Personer med type 1 fibre har dermed bedre arb.økonomi
+Laktat: relativ lavere på samme belastning
+
+:::
+
+
+## Utnyttelsesgrad av $\text{VO}_2\text{max}$ {.smaller background-color=#cabcda}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Nevromuskulære faktorer: tretthet i signalveien som fører til muskelkontraksjon
+
+Hvor skjer dette: perifert
+
+:::
+
+::: {.column width="50%"}
+
+::: {.r-stack}
+
+![](images/perifertretthet.jpeg){.fragment .fade-out}
+
+
+![](images/determinants-perf.png){.fragment}
+:::
+
+
+
+:::
+
+::::
+
+::: {.notes}
+
+I muskelcellen kan tretthet oppstå som en konskvens av redusert signaloverføring fra motornevorne til muskelcellen
+Videre ser vi at redusert O2 og glykogenmangel påvirker muskulær tretthet perifært.
+
+:::
+
+
+
+
+## Arbeidsøkonomi - mekansisk nyttevirkning {.smaller background-color="#614090"}
+
+### Arbeidshastighet og effekt (prestasjon)
+
+::: {.r-stack}
+
+::: {.fragment .fade-in-then-out fragment.index=1}
+
+Hva er arbeidsøkonomi:
+
+- Defineres som arbeidskravet på en gitt belastning.
+  - Altså; mindre oksygen forbruk (ml kg<sup>1</sup> min<sup>1</sup>) på en gitt hastighet gir indikasjon på bedre arbeidsøkonomi.
+
+- Energiforbruket under aktivitet som går til mekansisk nyttevirkning vil være mellom 15-30%, avhengig av bevegelsesform.
+
+
+```{r}
+library(DiagrammeR)
+
+grViz("
+digraph decision_tree {
+
+  graph [layout = dot, rankdir = LR]
+
+  node [fontname = Helvetica]
+
+  check [label='Arbeidsøkonomi',
+         shape=diamond,
+         style=filled,
+         fillcolor=gold]
+
+  fix [label='Teknikk',
+       shape=box,
+       style=filled,
+       fillcolor=tomato]
+
+  analysis [label='Fibertypesammensetning',
+            shape=box,
+            style=filled,
+            fillcolor=lightblue]
+            
+
+  end [label='Marsj prestasjon?',
+       shape=oval,
+       style=filled,
+       fillcolor=gold]
+
+    analysis -> check [label='Yes']
+   fix ->check [label='Yes']
+  
+    check -> end}")
+
+``` 
+
+:::
+
+
+::: {.fragment fragment.index=2}
+
+![](images/work-eco.png){.absolute left=0 width=300 top=150}
+
+::: {.absolute left=0}
+
+Hvem er mest arbeidsøkonomisk?
+
+:::
+
+:::
+
+::: {.fragment fragment.index=3}
+
+
+![](images/soldier-work.jpg){.absolute right=0 width=500 top=150}
+
+::: {.absolute right=0}
+
+Hva kan dere gjøre for å bli mer arbeidsøkonomiske under marsj?
+
+:::
+
+
+
+:::
+ 
+:::
+
+
+
+::: {.notes}
+
+For.eks hvor mye energi kroppen må forbruke for at man skal kunne løpe i 10km/t. 
+Høy energiomsetning på en lav arbeidsbelastning vil indikere dårlig arbeidsøkonomi. For.eks under mars.
+
+
+arb.økonomi: god teknikk gjør at større del av energiforbruket blir nyttet til mekanisk arbeid --> fremdrift.
+fiber: type I bedre energiomsetning enn type Ia og IIX.
+
+:::
+
+
+## Arbeidshastighet og effekt (prestasjon) {.smaller background-color="#614090"}
+
+### Virkninger på arbeidsøkonomi
+
+
+- Fibertypesammensetning - type I vs. type II
+
+- Biomekanikk - fleksibilitet
+
+- Styrketrening
+
+- Spensttrening - plyometrisk
+
+
+## Arbeidshastighet og effekt (prestasjon) {.smaller background-color="#614090"}
+
+### Virkninger på arbeidsøkonomi
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+- Styrketrening og løpsprestasjon - dette kan vi relatere til soldaten. Hvorfor?
+
+
+::: {.fragment}
+
+- Paavolainen et al 2009
+    - 9 uker, n=18
+    - Eksplosive beinøvelser, hopp- og sprintøvelser (int. gruppen, 0-40% 1RM)
+    - Utholdenhetstrening, lik mellom gruppene
+
+:::
+
+:::
+
+::: {.column width="40%" .fragment}
+
+![](images/o2_submax.png){.absolute top=120 height=450}
+
+::: {.absolute bottom=0}
+[Lavere oksygen forbruk &rArr; bedre arbeidsøkonomi]{.bg style="--col: #e64173"}
+:::
+
+:::
+
+::::
+
+::: {.notes}
+
+1. Det er mange faktorer som kan innvirke på arbeidsøonomien, biomekanikk, treningshastighet, Vo2max, substrat utnytting, muskelstyrke/eksplosivitet og fleksibilitet.
+Denne kompleksiteten kan kanskje forklare den store variasjonen i løpsøkonomi, selv blant trente eliteutøvere (se Bent skrivet).
+
+2. Plyometrisk - bedre utnytting av serie-elastiske komponenter og økt stivhet i muskel-sene systemet i beina (Spurrs et al 2003).
+
+
+Bør innlemme gå med ryggsekktrening hver 7-14 dag. Oppakning, terreng, og fart bør prioriteres før distanse for å redusere skaderisikoen. (Orr, RM, Knapik, JJ, and Pope, R. Soldier load carriage injuries, rehabilitation and physical conditioning: An international approach. BMC Sports Science, Medicine and Rehabilitation 13(1): 60, 2021).
+
+:::
+
+
+
+
+## Treningsmetoder for å gi en effekt på hjertet {.smaller background-color="#614090"}
+
+- Effekten av kontinuerlig vs. intervalltrening på $\text{VO}_2\text{max}$
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- %-endring i $\text{VO}_2\text{max}$ og slagvolum
+- 8 uker - 3 x uke
+- moderat trente personer
+- 4 ulike protokoller (lav intensitet,rolig eller høy intensitet, hardt)
+
+Protokoll:
+
+1. Lav intensitet 70%HRmax, 45 min
+2. Laktat terskel intensitet 85% av HRmax, 25 min
+3. 15/15 intervaller 90-95% HRmax, 47 reps
+4. 4 x 4 min intervaller 90-95% HRmax, 3 min rest between
+
+
+[@helgerud_2007]
+
+:::
+
+::: {.column widht="50%"}
+
+![](images/vo2-slagvolum.png)
+
+:::
+
+::::
+
+
+## Treningsmetoder for å gi en effekt på hjertet {.smaller background-color="#614090"}
+
+
+:::: {.columns}
+
+
+
+
+
+::: {.column width="50%"}
+
+
+![](images/korr-vo2max-time.png)
+
+
+- Prosent oksygenforbruk av $\text{VO}_\text{2max}$ under intervaller
+
+- Treningsstatus 
+
+
+
+:::
+
+
+::: {.column width="50%"}
+
+![](images/prosentavVO2.png)
+
+
+- Større økning i $\text{VO}_\text{2max}$
+
+- BORG - anstrengelsesskala: 16-20
+
+:::
+
+
+::::
+
+@odden_2024
+
+
+::: {.notes}
+
+ Viser viktigheten av å ligge på et høyt oksygenforbruk under intervaller, altså så høy intensitet som mulig under intervallene.
+
+:::
+
+
+
+
+## Trening og kontroll {.smaller background-color="#614090"}
+
+<br>
+<br>
+
+-  Hva er forskjellen mellom treningsbelastning og totalbelastning
+ 
+ 
+<br>
+<br>
+<br>
+
+[Treningsbelastning = varighet x **intensitet** x hyppighet]{.bg style="--col: #e64173"}
+
+
+
+
+
+## Trening og kontroll i hverdagen {.smaller background-color="#614090"}
+
+### På hvilken måte kan vi kvantifisere treningsintensitet ved utholdenhetstrening?
+
+
+- Oksygenopptak 
+- Laktatkonsentrasjon
+- Hjertefrekvens
+- Hastighet (km/t)
+- Effekt (Watt)
+- Opplevd anstrengelse
+- Ventilasjon
+Osv.
+
+
+## Trening og kontroll i hverdagen {.smaller background-color="#614090"}
+
+
+![](images/olt-skala.png)
+
+
+
+## Trening og kontroll i hverdagen {.smaller background-color="#614090"}
+
+
+Hvorfor er intensitetsstyring viktig, og hvorfor er det egentlig viktig å kunne kvantifisere treningsintensitet?
+
+
+**Prinsippet om kontroll**
+
+- Variasjon 
+- Progresjon
+- Individuell og \n helhetlig oppfølging 
+
+
+
+
+![](images/trimp.png){.absolute top=350}
+
+
+
+
+::: {.absolute bottom=-30}
+
+
+$$
+\mathrm{TRIMP}
+=
+T
+\times
+\left(
+\frac{HR_{\mathrm{ex}} - HR_{\mathrm{rest}}}
+     {HR_{\max} - HR_{\mathrm{rest}}}
+\right)
+\times
+0.64\,e^{
+1.92
+\left(
+\frac{HR_{\mathrm{ex}} - HR_{\mathrm{rest}}}
+     {HR_{\max} - HR_{\mathrm{rest}}}
+\right)
+}
+$$
+:::
+
+::: {.notes}
+
+TRIMP data can be used to strategise athlete training load and recovery needs. Measuring internal load provides insights into an athlete's physiological journey
+
+
+:::
+
+
+
+
+## Trening og kontroll i hverdagen {.smaller background-color="#614090"}
+
+
+
+Diskuter fordeler/ulemper med puls og RPE som intensitetsstyring 
+
+
+
+
+
+## Trening og kontroll i hverdagen {.smaller background-color="#614090"}
+
+### Hjertefrekvens
+
+
+Fordeler:  
+
+- Objektivt mål på intensitet\ 
+- Relativt presist mål på intensitet  
+- Enkelt  
+
+Ulemper:  
+
+- Tar tid før pulsen går opp og representerer faktisk intensitet  
+- Puls kan ikke vise intensitet over området rundt maksimal aerob hastighet/belastning  
+- Ved langvarig høy intensitet drifter pulsen utover økta  
+- Pulsen kan variere relativt mye fra dag til dag, blant annet på grunn av endringer i blodet som påvirker slagvolumet
+
+
+<br>
+
+
+
+Bør ha gjennomført makspulstest!
+
+
+
+![](images/pulsklokke.png){.absolute height=200 bottom=-70 right=0}
+
+
+::: {.notes}
+
+«cardiac drift», hvor pulsen stiger utover i økta selv om farten er konstant, ofte grunnet økt kroppstemperatur og dehydrering.
+
+:::
+
+
+
+## Trening og kontroll i hverdagen {.smaller background-color="#614090"}
+
+RPE: Borg 6-20 skala - anstrengelsesskala
+
+
+:::: {.columns}
+
+
+::: {.column width="50%"}
+
+![](images/borgskala-.png)
+
+:::
+
+
+::: {.column width="50%"}
+
+Fordeler: \ 
+
+- Subjektivt mål på intensitet\ 
+- Tar hensyn til dagsform\ 
+- Enkelt\ 
+
+Ulemper:\ 
+
+- Er ikke en eksakt måling av intensitet \ 
+- Krever erfaring\ 
+
+:::
+
+::::
+
+Denne skalaen skal dere bli godt kjent med under øktene :)
+
+## Treningsmetoder for å gi en effekt på hjertet
+
+- HIIT
+- Ojanen
+
+
+Hvilke metoder har vi
+
+- Vis til HIIT intervaller Rønnestad, Øfsteng ect...
+
+
+Demonstrer noen intervaller neste gang du starter opp..
+
+
+
+## Kan flere kapasiteter testes i en enkelt test? {.smaller background-color="#614090"}
+
+![](images/mst2018.png)
+
+- Sammenheng med 3000 m tiden og hopphøyde, dødvekt ratio (fettmassen + 2 line)
+
+
+## Referanser
+
